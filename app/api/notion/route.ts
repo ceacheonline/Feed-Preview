@@ -10,11 +10,12 @@ export async function GET() {
       total: publications.length,
       publications,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return NextResponse.json(
       {
         ok: false,
-        message: error.message,
+        message:
+          error instanceof Error ? error.message : "Error desconocido",
       },
       { status: 500 }
     );

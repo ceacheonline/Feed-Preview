@@ -27,13 +27,14 @@ export async function PATCH(request: Request) {
     console.log("✅ Notion actualizado correctamente");
 
     return NextResponse.json({ ok: true });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("❌ Error al actualizar Notion:", error);
 
     return NextResponse.json(
       {
         ok: false,
-        message: error.message,
+        message:
+          error instanceof Error ? error.message : "Error desconocido",
       },
       { status: 500 }
     );
